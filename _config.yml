@@ -55,7 +55,7 @@ disqus:
 comments:
   provider: disqus
   # Global feature flag (fail-closed by default).
-  enabled: true
+  enabled: false
   # Explicit page allowlist (exact `page.url` values). Comments only render on these pages.
   allowed_paths:
     - /writing/the-real-flywheel/

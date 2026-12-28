@@ -3,11 +3,8 @@
 {% assign comments_allowed_paths = site.comments.allowed_paths | default: empty %}
 {% assign disqus_shortname = site.comments.disqus_shortname | default: site.disqus.shortname | default: site.disqus_shortname | to_s | strip %}
 {% assign page_url = page.url | to_s %}
-{% assign page_comments_opt_in = page.comments == true %}
-{% assign page_in_allowlist = comments_allowed_paths contains page_url %}
-{% assign should_render_comments = comments_enabled and page_comments_opt_in and page_in_allowlist and comments_provider == 'disqus' %}
 
-{% if should_render_comments %}
+{% if comments_enabled == true and page.comments == true and comments_allowed_paths contains page_url and comments_provider == 'disqus' %}
 <style>
   .writing-comments {
     margin-top: 34px;
