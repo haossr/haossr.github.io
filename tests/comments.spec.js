@@ -28,6 +28,7 @@ test.describe('writing comments fail-closed defaults', () => {
 
     await page.goto(`${baseURL}/writing/the-real-flywheel/`);
 
+    await expect(page.getByRole('heading', { level: 1, name: 'The Real Flywheel', exact: true })).toBeVisible();
     await expect(page.locator('section[aria-label="Comments"]')).toHaveCount(0);
     expect(disqusRequests).toBe(0);
     expect(disqusErrors).toEqual([]);
